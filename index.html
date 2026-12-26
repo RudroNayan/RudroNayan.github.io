@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nayan Kumar Rudro | Computer Science Researcher</title>
+  <meta name="description" content="Academic portfolio of Nayan Kumar Rudro — M.Sc. in Computer Science, focusing on Social Computing, Trustworthy AI, and Platform Security." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-light: #1E446A;
+      --accent: #0B6E6E;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #1E293B;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --tag-bg: #EFF6FF;
+      --tag-text: #1E3A5F;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--navy-light);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav a {
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 2rem auto 3.5rem;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero / Profile Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 2.25rem;
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      gap: 1.75rem;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(15, 41, 66, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-monogram {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy) 0%, #1F4D7A 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: 3px solid #E2E8F0;
+      user-select: none;
+    }
+
+    .avatar-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #E2E8F0;
+    }
+
+    .hero-info h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 1.95rem;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+    }
+
+    .hero-meta {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.87rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--navy);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-light);
+      border-color: var(--navy-light);
+      color: #FFFFFF;
+    }
+
+    /* Sections */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem 2.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 2px rgba(15, 41, 66, 0.03);
+    }
+
+    section h2 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--navy);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-action {
+      font-family: "Inter", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    p {
+      margin-bottom: 0.9rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Research Interest Pills */
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .pill {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid #DBEAFE;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    /* Cards / Entries */
+    .entry {
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .entry:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--navy);
+    }
+
+    .entry-date {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .entry-org {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .entry-desc {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+      background: #E6F4F1;
+      color: #0B6E6E;
+      margin-right: 0.45rem;
+      vertical-align: middle;
+    }
+
+    .inline-links {
+      margin-top: 0.45rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    /* Two-column Grid for Certifications & Skills */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .cert-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      background: #FCFDFE;
+    }
+
+    .cert-title {
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .cert-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    .skills-table td {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: top;
+    }
+
+    .skills-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .skills-label {
+      width: 220px;
+      font-weight: 600;
+      color: var(--navy);
+      padding-right: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 960px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 1.5rem;
+      }
+
+      .hero-links {
+        justify-content: center;
+      }
+
+      section {
+        padding: 1.35rem 1.25rem;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-table, .skills-table tbody, .skills-table tr, .skills-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .skills-label {
+        padding-bottom: 0.15rem;
+      }
+
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">Nayan Kumar Rudro</a>
+      <nav aria-label="Main Navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#skills">Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Profile Hero -->
+    <div class="hero">
+      <div class="avatar-wrap">
+        <!--
+          TO ADD YOUR PHOTO:
+          1. Upload a formal square photo named "profile.jpg" to your RudroNayan.github.io repository.
+          2. Delete the <div class="avatar-monogram"> line below and uncomment the <img> line.
+        -->
+        <div class="avatar-monogram" aria-label="Nayan Kumar Rudro">NKR</div>
+        <!-- <img src="profile.jpg" alt="Nayan Kumar Rudro" class="avatar-img" /> -->
+      </div>
+
+      <div class="hero-info">
+        <h1>Nayan Kumar Rudro</h1>
+        <div class="hero-subtitle">M.Sc. in Computer Science &middot; Prospective PhD Researcher</div>
+        <div class="hero-meta">
+          Social Computing &middot; Trustworthy &amp; Accountable AI &middot; Platform Security &middot; Dhaka, Bangladesh
+        </div>
+        <div class="hero-links">
+          <!-- Upload your PDF CV to the same repo with the exact filename below, or update the href -->
+          <a class="btn btn-primary" href="Nayan_Kumar_Rudro_Curriculum_Vitae.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a>
+          <a class="btn" href="mailto:rudronayan1@gmail.com">Email</a>
+          <a class="btn" href="https://www.linkedin.com/in/nk-rudro/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/RudroNayan" target="_blank" rel="noopener">GitHub</a>
+          <!-- Replace # with your Google Scholar profile URL once ready -->
+          <!-- <a class="btn" href="YOUR_GOOGLE_SCHOLAR_LINK" target="_blank" rel="noopener">Google Scholar</a> -->
+        </div>
+      </div>
+    </div>
+
+    <!-- About & Research Interests -->
+    <section id="about">
+      <h2>About &amp; Research Focus</h2>
+      <p>
+        I hold an M.Sc. in Computer Science from Jahangirnagar University (CGPA 3.93/4.00) and a B.Sc. in Computer Science and Engineering from Bangladesh University of Business and Technology (CGPA 3.81/4.00), both completed with English as the medium of instruction. My academic background in empirical machine learning and large-scale behavioral data analysis is paired with over eight years of operational leadership in digital media architecture, platform defense, and data governance for major broadcast news organizations in Bangladesh.
+      </p>
+      <p>
+        Witnessing how automated content pipelines, moderation classifiers, and security controls fail under real adversarial pressure—from targeted phishing takeovers to coordinated impersonation and filter-evasion tactics—motivated my full-time transition into doctoral research. I aim to design empirical auditing methods, accountable machine learning systems, and human-centered security mechanisms that keep public digital platforms dependable and safe.
+      </p>
+      <div class="pill-list" aria-label="Research Interests">
+        <span class="pill">Social Computing &amp; Social Informatics</span>
+        <span class="pill">Accountable &amp; Trustworthy AI</span>
+        <span class="pill">Content Moderation Auditing</span>
+        <span class="pill">Platform Security &amp; Policy Compliance</span>
+        <span class="pill">Human-Centered Security</span>
+        <span class="pill">Imbalanced Risk Classification</span>
+      </div>
+    </section>
+
+    <!-- Publications & Research -->
+    <section id="research">
+      <h2>Publications &amp; Research Projects</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="badge">IEEE Conference</span>
+            Credit Card Fraud and Risk Classification under Class Imbalance
+          </div>
+          <div class="entry-date">IEEE ICCIT 2019</div>
+        </div>
+        <div class="entry-org">22nd International Conference on Computer and Information Technology (IEEE ICCIT) &middot; Supervised by Samsuddin Ahmed</div>
+        <p class="entry-desc">
+          Evaluated tree-based classifiers (NB Tree, REP Tree, Random Tree) and ensemble methods (LogitBoost, Random Committee) via 10-fold cross-validation in WEKA on the UCI German Credit dataset (1,000 instances, 20 attributes). Addressing minority-class imbalance through resampling improved classification accuracy from 67.1% to 92.09% (AUC: 0.9562), highlighting the importance of minority-class evaluation in high-stakes risk detection.
+        </p>
+        <div class="inline-links">
+          <!-- Replace the href below with your exact IEEE Xplore DOI link (e.g., https://doi.org/10.1109/...) -->
+          <a href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener">IEEE Xplore / DOI &rarr;</a>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">
+            <span class="badge">M.Sc. Project (Grade: A+)</span>
+            Large-Scale Multi-Class Book Recommendation Classification on Goodreads Ratings
+          </div>
+          <div class="entry-date">2022</div>
+        </div>
+        <div class="entry-org">Department of Computer Science and Engineering, Jahangirnagar University &middot; Supervised by Prof. Dr. Mohammad Shorif Uddin</div>
+        <p class="entry-desc">
+          Analyzed 981,756 noisy Goodreads user rating records to compare multi-class classification pipelines for recommendation tasks. Focused on large-scale data cleaning, sparsity mitigation, and error analysis, while examining how skewed user activity shapes downstream ranking behavior and privacy considerations.
+        </p>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2>Education</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">M.Sc. in Computer Science</div>
+          <div class="entry-date">2021 &ndash; 2022</div>
+        </div>
+        <div class="entry-org">Jahangirnagar University, Dhaka, Bangladesh</div>
+        <p class="entry-desc">
+          <strong>CGPA: 3.93 / 4.00</strong> &middot; Medium of Instruction: English.<br />
+          <em>Selected Coursework:</em> Machine Learning, Neural Networks, Natural Language Processing, Digital Image Processing, Digital Forensics, Data Science.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">B.Sc. in Computer Science and Engineering</div>
+          <div class="entry-date">2013 &ndash; 2017</div>
+        </div>
+        <div class="entry-org">Bangladesh University of Business and Technology (BUBT), Dhaka, Bangladesh</div>
+        <p class="entry-desc">
+          <strong>CGPA: 3.81 / 4.00</strong> (Major GPA: 3.84 / 4.00) &middot; Medium of Instruction: English.<br />
+          <em>Undergraduate Thesis (Grade: A+):</em> Empirical credit risk and fraud classification on imbalanced data (published at 22nd IEEE ICCIT).
+        </p>
+      </div>
+    </section>
+
+    <!-- Professional & Teaching Experience -->
+    <section id="experience">
+      <h2>Professional &amp; Training Experience</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Lead Trainer &amp; Resource Person</div>
+          <div class="entry-date">2025 &ndash; 2026</div>
+        </div>
+        <div class="entry-org">National Institute of Mass Communication (NIMC), Dhaka</div>
+        <p class="entry-desc">
+          Trained Bangladesh Civil Service (BCS) cadre officers under the Broadcast Networking and New Media curriculum on digital ecosystems, content strategy, copyright compliance, and platform safety. Also served as a Resource Person for Sweden Sverige Supported Training under the UYP and RHSTEP project.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Head of Digital Media</div>
+          <div class="entry-date">Apr 2025 &ndash; Jul 2026</div>
+        </div>
+        <div class="entry-org">Star News, Bangladesh</div>
+        <p class="entry-desc">
+          Directed end-to-end digital division launch, content systems architecture, platform security controls, and audience safety governance before stepping down in July 2026 to focus full-time on doctoral research preparation.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Founder &amp; Digital Media Strategist</div>
+          <div class="entry-date">Dec 2024 &ndash; Present</div>
+        </div>
+        <div class="entry-org">RNA Digital Business Solutions, Services and Consultancy</div>
+        <p class="entry-desc">
+          Founded a licensed digital consultancy delivering content architecture, SEO, media systems design, and data-informed digital strategy.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Digital Media Operations Lead</div>
+          <div class="entry-date">Aug 2023 &ndash; Apr 2025</div>
+        </div>
+        <div class="entry-org">Independent Television, Dhaka</div>
+        <p class="entry-desc">
+          Managed multi-platform digital operations, institutional account defense, copyright compliance, and audience analytics workflows.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Digital Media &amp; Platform Security Specialist</div>
+          <div class="entry-date">Dec 2017 &ndash; Aug 2023</div>
+        </div>
+        <div class="entry-org">Somoy Media Limited, Dhaka</div>
+        <p class="entry-desc">
+          Spent six years building and securing high-traffic digital news channels, handling live incident response against phishing takeovers of multi-million-subscriber accounts, compromised Meta Business Portfolios, fraudulent takedowns, and automated moderation evasion.
+        </p>
+      </div>
+    </section>
+
+    <!-- Certifications & Verified Credentials -->
+    <section id="credentials">
+      <h2>
+        Selected Certifications &amp; Research Training
+        <!--
+          TO LINK YOUR GOOGLE DRIVE CERTIFICATES FOLDER:
+          Replace YOUR_VIEW_ONLY_GOOGLE_DRIVE_LINK below with your public View-Only Drive folder URL
+          (Do NOT include transcripts, passport, or national ID in the public folder).
+        -->
+        <a class="section-action" href="YOUR_VIEW_ONLY_GOOGLE_DRIVE_LINK" target="_blank" rel="noopener">Verified Credentials Folder &rarr;</a>
+      </h2>
+
+      <div class="grid-2">
+        <div class="cert-card">
+          <div class="cert-title">Master Certificate in Data Analytics &amp; Generative AI</div>
+          <div class="cert-meta">Grameenphone Academy &middot; Jun &ndash; Oct 2026</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-title">Sustainable Finance Masterclass (Selected Fellow)</div>
+          <div class="cert-meta">Fair Finance Bangladesh &amp; PRAAN &middot; Aug 2026</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-title">Medical Image Analysis using Python for Health Research</div>
+          <div class="cert-meta">Bangladesh Institute of Innovative Health Research (BIIHR) &middot; Jun &ndash; Jul 2026</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-title">Training of Trainers on Combating Digital Harms</div>
+          <div class="cert-meta">United Nations Development Programme (UNDP) &middot; 2026</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-title">MEDIASAFE Digital Security</div>
+          <div class="cert-meta">Thomson Foundation &middot; Feb 2026</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-title">Train the Trainer in Ethical AI</div>
+          <div class="cert-meta">EU Erasmus+ / WOW-ME &middot; Jan 2026</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-title">Professional English Communication Skill (Grade: A+)</div>
+          <div class="cert-meta">WSDA New Zealand (SEIP-BASIS Program)</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-title">English Proficiency</div>
+          <div class="cert-meta">IELTS Academic 6.0 (CEFR B2, Nov 2026) &middot; Full B.Sc. &amp; M.Sc. in English</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+      <h2>Technical &amp; Research Skills</h2>
+      <table class="skills-table">
+        <tbody>
+          <tr>
+            <td class="skills-label">Programming &amp; ML</td>
+            <td>Python, Data Analytics, Machine Learning, WEKA, Natural Language Processing, Imbalanced Classification, Error Analysis, Medical Image Analysis</td>
+          </tr>
+          <tr>
+            <td class="skills-label">Security &amp; Governance</td>
+            <td>Platform Security &amp; Incident Response, Digital Forensics, Content Moderation Auditing, Ethical AI, Digital Harms Mitigation, Copyright &amp; Policy Compliance</td>
+          </tr>
+          <tr>
+            <td class="skills-label">Tools &amp; Ecosystems</td>
+            <td>Git &amp; GitHub, QGIS, Generative AI Workflows, Broadcast &amp; Multi-Platform Content Architecture, Audience Data Systems</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Nayan Kumar Rudro &middot; Built with GitHub Pages
+  </footer>
+
+</body>
+</html>
